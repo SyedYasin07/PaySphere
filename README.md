@@ -1,217 +1,356 @@
-PaySphere — Secure P2P Digital Wallet System
-PaySphere is a full-stack peer-to-peer (P2P) digital wallet application built with Java, Spring Boot, Spring Security, JWT, React.js, and TiDB Cloud. It allows registered users to manage an in-app wallet balance, transfer balances to other PaySphere users, identify recipients using PaySphere QR codes, and review transaction history. An administrator interface provides user, wallet, and transaction management.
-Project disclaimer: PaySphere is an academic/software-development project, not a real banking, UPI, or payment-settlement system. Add Money is simulated within the application. No real money is deposited, withdrawn, transferred, or settled through a bank or payment gateway.
+# 💳 PaySphere — Secure P2P Digital Wallet Platform
 
-🔗 Live Links
-- Live Frontend: https://paysphere-1.onrender.com/
-- Backend API: https://paysphere-ju54.onrender.com
-- GitHub Repository: https://github.com/SyedYasin07/PaySphere
-The first request to a free Render service may take a little time if the service has been idle.
+<p align="center">
+  <strong>A Full-Stack Digital Wallet Application Built with Java, Spring Boot, React.js, and TiDB Cloud</strong>
+</p>
 
-✨ Features
-User Features
-- User registration and login
-- JWT-based authentication
-- Role-based access for users and administrators
-- BCrypt password hashing
-- Email-verification and password-recovery workflows
-- Profile viewing and updating
-- Automatic wallet creation during registration
-- In-app wallet balance viewing
-- Simulated Add Money and wallet withdrawal operations
-- P2P transfers between registered PaySphere users
-- PaySphere QR generation and scanning for recipient identification
-- Transaction history and transaction lookup by reference number
-- Wallet operation and transaction validations
-Wallet and Transfer Rules
-- Maximum ₹1,00,00,000 (₹1 crore) per operation for the configured Add Money, withdrawal, and transfer flows
-- Maximum 5 successful Add Money operations per day
-- Maximum 5 successful withdrawals per day
-- Maximum 5 successful P2P transfers per day
-- Positive-amount and sufficient-balance validation
-- Wallet-status checks before wallet operations and transfers
-- Prevention of transfers to the same user
-These limits are application-level rules for this project; they are not claims about universal banking limits.
-QR Features
-- Generate a QR code for the logged-in PaySphere user
-- Scan PaySphere QR data to identify a recipient
-- QR payload format: PAYSPHERE:USER:{userId}
-PaySphere QR codes identify users inside the PaySphere application. They are not UPI QR codes.
-Admin Features
-- Dashboard statistics for users, wallets, and transactions
-- View users and individual user details
-- Block and unblock users
-- Delete users with dependent transaction and wallet records handled by the backend
-- View wallets and balances
-- Block and unblock wallets
-- View all P2P transactions
-- Search a transaction by reference number
-- Filter transactions by status
-🧰 Technology Stack
-Frontend
+<p align="center">
+  <a href="https://paysphere-1.onrender.com/">🌐 Live Demo</a> •
+  <a href="https://github.com/SyedYasin07/PaySphere">💻 GitHub Repository</a> •
+  <a href="https://paysphere-ju54.onrender.com">⚙️ Backend API</a>
+</p>
+
+---
+
+## 📌 About the Project
+
+**PaySphere** is a full-stack peer-to-peer (P2P) digital wallet application designed to enable registered users to manage in-app wallet balances and transfer balances securely between other PaySphere users.
+
+The application provides user registration, JWT-based authentication, wallet management, QR-based recipient identification, transaction tracking, and role-based access control. It also includes an administrative dashboard for managing users, wallets, and transactions.
+
+Built with **Java 21, Spring Boot 4, React.js, Spring Security, JWT, and TiDB Cloud**, PaySphere demonstrates practical implementation of secure backend services, REST API integration, database management, and full-stack application development.
+
+> **Project Disclaimer:** PaySphere is an academic software-development project, not a real banking, UPI, or payment-settlement platform. Add Money is simulated within the application. No real money is deposited, withdrawn, transferred, or settled through a bank or payment gateway.
+
+## 🔗 Live Links
+
+| Resource | Link |
+|---|---|
+| 🌐 Live Frontend | [https://paysphere-1.onrender.com/](https://paysphere-1.onrender.com/) |
+| ⚙️ Backend API | [https://paysphere-ju54.onrender.com](https://paysphere-ju54.onrender.com) |
+| 💻 GitHub Repository | [SyedYasin07/PaySphere](https://github.com/SyedYasin07/PaySphere) |
+
+*Note: The application is hosted on Render's free tier. The first request after a period of inactivity may take some time while the service starts.*
+
+## ✨ Key Features
+
+### 👤 User Features
+- User registration and login.
+- JWT-based authentication.
+- BCrypt password hashing.
+- Role-based access control.
+- Email verification and password recovery workflows.
+- Profile viewing and updating.
+- Automatic wallet creation during registration.
+- Wallet balance viewing.
+- Simulated Add Money and withdrawal operations.
+- P2P transfers between registered PaySphere users.
+- QR code generation and scanning for recipient identification.
+- Transaction history and reference-number lookup.
+
+### 💰 Wallet & Transaction Rules
+
+| Rule | Configured Limit |
+|---|---:|
+| Maximum amount per operation | ₹1,00,00,000 (₹1 crore) |
+| Successful Add Money operations per day | 5 |
+| Successful withdrawals per day | 5 |
+| Successful P2P transfers per day | 5 |
+
+Additional validations:
+- Amount must be greater than zero.
+- Sender must have sufficient wallet balance.
+- Sender and receiver cannot be the same user.
+- Both wallets must exist and be active.
+- Daily operation limits are checked on the backend.
+
+*These are application-level business rules, not universal banking or payment-system limits.*
+
+### 📱 QR Code Features
+- Generate a personal PaySphere QR code.
+- Scan QR codes to identify registered recipients.
+- Retrieve recipient details before initiating a transfer.
+- Application-specific QR payload format:
+
+`PAYSPHERE:USER:{userId}`
+
+PaySphere QR codes identify users within the application. They are not UPI QR codes.
+
+### 👨‍💼 Administrator Features
+- Dashboard with user, wallet, and transaction statistics.
+- View all registered users.
+- View individual user details.
+- Block and unblock users.
+- Delete users with dependent transaction and wallet records handled by the backend.
+- View all wallets and balances.
+- Block and unblock wallets.
+- View all P2P transactions.
+- Search transactions using reference numbers.
+- Filter transactions by status.
+
+## 🧰 Technology Stack
+
+### Frontend
 - React.js
 - Vite
+- JavaScript
 - React Router
 - Axios
 - Tailwind CSS
-- JavaScript
-Backend
+
+### Backend
 - Java 21
-- Spring Boot
+- Spring Boot 4
 - Spring Web / REST APIs
 - Spring Security
-- JSON Web Tokens (JWT)
+- JSON Web Token (JWT)
 - Spring Data JPA
 - Hibernate
 - Maven
-- BCrypt password hashing
-- ZXing for QR-code generation
-Database and Tools
-- MySQL for local development
-- TiDB Cloud for the deployed application
-- Postman for API testing
-- Git and GitHub for version control
-- Render for deployment
-🏗️ Architecture
-PaySphere follows a layered backend architecture:
-React Frontend
-      |
-      | HTTP requests (Axios)
-      v
-Spring Boot REST Controllers
-      |
-      v
-Service Interfaces and Implementations
-      |
-      v
-Spring Data JPA Repositories
-      |
-      v
+- BCrypt Password Hashing
+- ZXing QR Code Library
+
+### Database & Development Tools
+- MySQL — Local Development
+- TiDB Cloud — Deployed Database
+- Postman — API Testing
+- Git & GitHub — Version Control
+- Render — Cloud Deployment
+
+## 🏗️ Application Architecture
+
+PaySphere follows a layered backend architecture that separates API handling, business logic, database access, and security.
+
+**Application Flow**
+
+React.js Frontend  
+↓  
+Axios HTTP Requests  
+↓  
+Spring Boot REST Controllers  
+↓  
+Service Interfaces & Implementations  
+↓  
+Spring Data JPA Repositories  
+↓  
+Hibernate ORM  
+↓  
 TiDB Cloud Database
-Main backend layers
-- Controller layer: Exposes endpoints, reads request data, calls services, and returns API responses.
-- Service layer: Implements business rules, validates wallet operations, processes transfers, and maps data to response DTOs.
-- Repository layer: Uses Spring Data JPA to query and persist entities.
-- Entity layer: Represents users, roles, wallets, transactions, and wallet operations.
-- DTO layer: Defines the request and response data exchanged through the API.
-- Security layer: Handles JWT authentication and role-based authorization.
-🔐 Security and Validation
-- JWT tokens authenticate requests to protected endpoints.
-- Spring Security enforces role-based access for user and administrator operations.
-- Passwords are stored using BCrypt hashing rather than plaintext.
-- The backend derives the current user from the authenticated security context for personal wallet/profile operations.
-- Transaction lookups for normal users are scoped to transactions where the user is the sender or receiver.
-- Service-layer checks validate amounts, wallet status, available balance, self-transfers, and configured daily limits.
-- P2P wallet updates and the transaction record are performed within a transactional service operation.
-🔌 Main API Endpoints
-These are the main routes implemented in the application. Protected endpoints require the appropriate authentication and role.
-Authentication and Users
-Method	Endpoint	Purpose
-POST	/users/register	Register a user and create a wallet
-POST	/users/login	Authenticate and obtain a JWT
-GET	/users/me	Get the current user's profile
-PUT	/users/me	Update the current user's profile
-PUT	/users/me/password	Change the current user's password
-POST	/users/forgot-password	Start password recovery
-POST	/users/reset-password	Reset a password using the reset flow
-POST	/users/send-verification	Start email verification
-GET	/users/verify-email?token=...	Verify an email using a token
 
+### Backend Layers
 
-Wallets
-Method	Endpoint	Purpose
-GET	/wallets/my-wallet	Get the current user's wallet
-GET	/wallets/balance	Get the current user's balance
-POST	/wallets/add-money?amount=500	Simulated wallet top-up
-POST	/wallets/withdraw?amount=100	Withdraw from the in-app wallet balance
-POST	/wallets/transfer	Transfer to a recipient using PaySphere QR data
+| Layer | Responsibility |
+|---|---|
+| Controller | Handles HTTP requests and responses. |
+| Service | Implements business logic and validations. |
+| Repository | Performs database operations using Spring Data JPA. |
+| Entity | Maps Java objects to database tables. |
+| DTO | Transfers request and response data. |
+| Security | Handles JWT authentication and role-based authorization. |
 
+## 🔐 Security & Validation
 
-QR and Transactions
-Method	Endpoint	Purpose
-GET	/qr/my-qr	Generate the current user's QR image
-POST	/qr/scan	Resolve PaySphere QR data to recipient details
-GET	/transactions/history	Get the current user's transaction history
-GET	/transactions/my	Get the current user's transactions
-GET	/transactions/reference/{referenceNumber}	Look up an accessible transaction by reference
-POST	/transactions/transfer?receiverId=4&amount=500	Direct receiver-ID transfer endpoint
+Security is an important part of PaySphere.
 
+- **JWT Authentication:** Uses signed JSON Web Tokens to authenticate requests.
+- **Spring Security:** Protects APIs and enforces role-based access.
+- **BCrypt:** Hashes passwords before storing them in the database.
+- **Role-Based Authorization:** Separates USER and ADMIN permissions.
+- **Current User Identification:** Uses the authenticated security context to identify the logged-in user.
+- **Transaction Ownership:** Restricts normal users to transactions where they are the sender or receiver.
+- **Input Validation:** Checks transaction amounts, balances, wallet status, and daily limits.
+- **Transactional Processing:** Uses `@Transactional` for database operations involved in P2P transfers.
 
-Administrator
-Method	Endpoint	Purpose
-GET	/admin/dashboard	Dashboard statistics
-GET	/admin/users	View users
-GET	/admin/users/{userId}	View a user
-PUT	/admin/users/{userId}/block	Block a user
-PUT	/admin/users/{userId}/unblock	Unblock a user
-DELETE	/admin/users/{userId}	Delete a user
-GET	/admin/wallets	View wallets
-PUT	/admin/wallets/{walletId}/block	Block a wallet
-PUT	/admin/wallets/{walletId}/unblock	Unblock a wallet
-GET	/admin/transactions	View all transactions
-GET	/admin/transactions/{referenceNumber}	View a transaction by reference
-GET	/admin/transactions/status/{status}	Filter transactions by status
+## 🔌 Main REST API Endpoints
 
+Protected endpoints require a valid JWT and the appropriate role.
 
-📁 Repository Structure
+### Authentication & User APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/users/register` | Register a user and create a wallet |
+| POST | `/users/login` | Authenticate and obtain a JWT |
+| GET | `/users/me` | Retrieve current user profile |
+| PUT | `/users/me` | Update current user profile |
+| PUT | `/users/me/password` | Change password |
+| POST | `/users/forgot-password` | Initiate password recovery |
+| POST | `/users/reset-password` | Reset password |
+| POST | `/users/send-verification` | Initiate email verification |
+| GET | `/users/verify-email` | Verify email using a token |
+
+### Wallet APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/wallets/my-wallet` | Retrieve current user's wallet |
+| GET | `/wallets/balance` | Retrieve current wallet balance |
+| POST | `/wallets/add-money?amount=500` | Simulated wallet top-up |
+| POST | `/wallets/withdraw?amount=100` | Withdraw from in-app balance |
+| POST | `/wallets/transfer` | Transfer using PaySphere QR data |
+| GET | `/wallets/user/{userId}` | Retrieve wallet by user ID |
+
+### QR & Transaction APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/qr/my-qr` | Generate current user's QR image |
+| POST | `/qr/scan` | Identify recipient from QR data |
+| GET | `/transactions/history` | Retrieve current user's transaction history |
+| GET | `/transactions/my` | Retrieve current user's transactions |
+| GET | `/transactions/reference/{referenceNumber}` | Retrieve an accessible transaction |
+| POST | `/transactions/transfer?receiverId=4&amount=500` | Direct receiver-ID transfer |
+
+### Administrator APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/admin/dashboard` | Retrieve dashboard statistics |
+| GET | `/admin/users` | View all users |
+| GET | `/admin/users/{userId}` | View user details |
+| PUT | `/admin/users/{userId}/block` | Block a user |
+| PUT | `/admin/users/{userId}/unblock` | Unblock a user |
+| DELETE | `/admin/users/{userId}` | Delete a user |
+| GET | `/admin/wallets` | View all wallets |
+| PUT | `/admin/wallets/{walletId}/block` | Block a wallet |
+| PUT | `/admin/wallets/{walletId}/unblock` | Unblock a wallet |
+| GET | `/admin/transactions` | View all transactions |
+| GET | `/admin/transactions/{referenceNumber}` | Search transaction by reference |
+| GET | `/admin/transactions/status/{status}` | Filter transactions by status |
+
+## 📁 Repository Structure
+
 PaySphere/
-├── src/                         # Spring Boot backend source
-├── pom.xml                      # Maven project configuration
-├── mvnw                         # Maven Wrapper
-├── Dockerfile                   # Backend container build
-└── frontend/
-    ├── src/                     # React application source
-    ├── public/                  # Static assets
-    ├── package.json             # Frontend dependencies and scripts
-    ├── package-lock.json        # Locked npm dependency versions
-    └── vite.config.js           # Vite configuration
-🚀 Deployment Overview
-- Backend: Spring Boot application deployed on Render using Docker.
-- Frontend: React/Vite app deployed as a Render Static Site.
-- Database: TiDB Cloud, connected over TLS.
-- Frontend API base URL: Configured with VITE_API_BASE_URL.
-- Backend configuration: Database credentials and JWT secret should be supplied through environment variables in the deployment platform.
-Important configuration note
-Do not commit database passwords, JWT secrets, .env files, or other credentials to GitHub. Configure secrets as environment variables in Render. If a credential has ever been exposed, rotate it before continuing to use it.
-🧪 Running Locally
-Prerequisites
-- Java 21 or a compatible JDK
+- `src/` — Spring Boot backend source code
+- `pom.xml` — Maven project configuration
+- `mvnw` — Maven Wrapper
+- `Dockerfile` — Backend Docker configuration
+- `frontend/`
+  - `src/` — React application source code
+  - `public/` — Static assets
+  - `package.json` — Frontend dependencies and scripts
+  - `package-lock.json` — Locked npm dependencies
+  - `vite.config.js` — Vite configuration
+
+## 🚀 Deployment
+
+The application is deployed using Render and TiDB Cloud.
+
+| Component | Deployment |
+|---|---|
+| Frontend | Render Static Site |
+| Backend | Render Docker Service |
+| Database | TiDB Cloud |
+| Frontend-to-backend connection | Axios |
+| API base URL | `VITE_API_BASE_URL` |
+
+### Deployment Configuration
+
+The frontend uses the environment variable:
+
+`VITE_API_BASE_URL`
+
+The backend receives database connection details and the JWT signing secret through environment variables.
+
+**Security reminder:** Never commit database passwords, JWT secrets, or `.env` files to GitHub. Use environment variables on the deployment platform and rotate any credentials that have been exposed.
+
+## 💻 Running Locally
+
+### Prerequisites
+
+- Java 21 or compatible JDK
 - Node.js and npm
-- MySQL, or another appropriately configured compatible database
+- MySQL
 - Git
-Backend
-1. Clone the repository:
-   git clone https://github.com/SyedYasin07/PaySphere.git
-   cd PaySphere
-2. Configure datasource credentials and the JWT secret outside version control (for example, with environment variables or a local Spring profile).
-3. Run the backend on Windows:
-   .\mvnw.cmd spring-boot:run
-   On macOS/Linux:
-   chmod +x mvnw
-   ./mvnw spring-boot:run
-Frontend
-Open a separate terminal:
-cd frontend
-npm ci
-Create a local frontend environment file such as .env.local with the backend URL, for example:
-VITE_API_BASE_URL=http://localhost:8081
-Then start the development server:
-npm run dev
-The frontend must point to the backend URL you are running. Make sure the backend's CORS configuration allows that frontend origin.
-📌 What I Learned
-- Designing REST APIs with Spring Boot
-- Implementing JWT authentication and role-based authorization
-- Organizing code into controller, service, repository, entity, and DTO layers
-- Managing relational data with Spring Data JPA and Hibernate
-- Implementing wallet balance updates and transactional P2P transfer logic
-- Validating transaction amounts, wallet status, balances, and daily operation limits
-- Generating and processing application-specific QR codes with ZXing
-- Integrating a React frontend with Spring Boot APIs using Axios
-- Testing API workflows with Postman
-- Deploying a full-stack application with Render and TiDB Cloud
-👨‍💻 Developer
-Sayed Yasin
-- GitHub: https://github.com/SyedYasin07
-- Project Repository: https://github.com/SyedYasin07/PaySphere
-- Live Application: https://paysphere-1.onrender.com/
-⭐ If you find this project useful, feel free to explore the repository and share feedback.
+- IDE such as Spring Tool Suite or IntelliJ IDEA
+
+### 1. Clone the Repository
+
+`git clone https://github.com/SyedYasin07/PaySphere.git`
+
+`cd PaySphere`
+
+### 2. Configure the Backend
+
+Configure your local database URL, database username, database password, and JWT secret through local configuration or environment variables.
+
+Do not commit secrets to GitHub.
+
+### 3. Run the Backend
+
+**Windows:**
+
+`.\mvnw.cmd spring-boot:run`
+
+**macOS/Linux:**
+
+`chmod +x mvnw`
+
+`./mvnw spring-boot:run`
+
+### 4. Install Frontend Dependencies
+
+Open another terminal:
+
+`cd frontend`
+
+`npm ci`
+
+### 5. Configure Frontend Environment
+
+Create a `.env.local` file inside the frontend folder:
+
+`VITE_API_BASE_URL=http://localhost:8081`
+
+Make sure the backend CORS configuration allows the frontend's development origin.
+
+### 6. Start the Frontend
+
+`npm run dev`
+
+The React development server will start, and the frontend can communicate with your locally running Spring Boot backend.
+
+## 🧪 API Testing
+
+Postman was used to test and validate backend REST APIs, including:
+
+- User registration and login.
+- JWT authentication and protected endpoints.
+- Wallet creation and balance retrieval.
+- Add Money and withdrawal validation.
+- P2P transfer workflows.
+- QR generation and recipient identification.
+- Transaction history and reference lookup.
+- Administrator user, wallet, and transaction operations.
+
+## 📚 Key Learning Outcomes
+
+Through PaySphere, I gained practical experience in:
+
+- Developing RESTful backend applications using Java and Spring Boot.
+- Implementing authentication and authorization using Spring Security and JWT.
+- Applying BCrypt password hashing.
+- Designing layered application architecture.
+- Working with JPA, Hibernate, and relational databases.
+- Implementing wallet operations and transactional P2P transfer logic.
+- Creating request and response DTOs.
+- Developing and integrating React frontend components with backend REST APIs.
+- Implementing QR code generation and scanning using ZXing.
+- Testing APIs with Postman.
+- Deploying a full-stack application using Render and TiDB Cloud.
+
+## 👨‍💻 Developer
+
+**Sayed Yasin**
+
+- GitHub: [SyedYasin07](https://github.com/SyedYasin07)
+- Project Repository: [PaySphere](https://github.com/SyedYasin07/PaySphere)
+- Live Application: [PaySphere](https://paysphere-1.onrender.com/)
+
+---
+
+⭐ **Thank you for exploring PaySphere!**
+
+Feel free to explore the repository, try the live application, and share your feedback.
+
+**Built with Java, Spring Boot, React.js, and TiDB Cloud.**
