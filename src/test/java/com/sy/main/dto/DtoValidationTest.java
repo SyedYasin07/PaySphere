@@ -1,4 +1,4 @@
-﻿package com.sy.main.dto;
+package com.sy.main.dto;
 
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
@@ -22,30 +22,26 @@ class DtoValidationTest {
 
     @Test
     void regReqDto_valid_noViolations() {
-        RegReqDTO dto = validReg();
-        assertThat(validator.validate(dto)).isEmpty();
+        assertThat(validator.validate(validReg())).isEmpty();
     }
 
     @Test
     void regReqDto_blankEmail_violation() {
-        RegReqDTO dto = validReg();
-        dto.setEmail("");
+        RegReqDTO dto = validReg(); dto.setEmail("");
         assertThat(validator.validate(dto))
             .anyMatch(cv -> cv.getPropertyPath().toString().equals("email"));
     }
 
     @Test
     void regReqDto_invalidPhone_violation() {
-        RegReqDTO dto = validReg();
-        dto.setPhone("12345");
+        RegReqDTO dto = validReg(); dto.setPhone("12345");
         assertThat(validator.validate(dto))
             .anyMatch(cv -> cv.getPropertyPath().toString().equals("phone"));
     }
 
     @Test
     void regReqDto_shortPassword_violation() {
-        RegReqDTO dto = validReg();
-        dto.setPassword("abc");
+        RegReqDTO dto = validReg(); dto.setPassword("abc");
         assertThat(validator.validate(dto))
             .anyMatch(cv -> cv.getPropertyPath().toString().equals("password"));
     }
