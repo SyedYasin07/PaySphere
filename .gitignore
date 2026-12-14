@@ -36,3 +36,13 @@ application.properties
 application-local.properties
 application-prod.properties
 .env
+# Job description doc
+my job description.txt
+
+# Frontend node modules
+frontend/node_modules/
+frontend/dist/
+
+# macOS
+.DS_Store
+
