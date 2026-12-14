@@ -1,4 +1,4 @@
-﻿name: CI
+name: CI
 
 on:
   push:
@@ -21,10 +21,7 @@ jobs:
           distribution: temurin
           cache: maven
       - name: Run DTO unit tests
-        run: ./mvnw test -pl . -Dtest=DtoValidationTest -DfailIfNoTests=false
-        env:
-          SPRING_DATASOURCE_URL: "jdbc:h2:mem:testdb"
-          SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.h2.Driver
+        run: mvn test -Dtest=DtoValidationTest -DfailIfNoTests=false
 
   frontend-build:
     runs-on: ubuntu-latest
